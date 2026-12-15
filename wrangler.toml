@@ -1,0 +1,5 @@
+# Cloudflare Pages project: a static single-page app, no server (the browser calls Kie or Google with the user's key).
+# Deploy with `pnpm deploy` (personal account, auth profile vadenuezmx), after Kevin's local QA.
+name = "flash-to-skin"
+pages_build_output_dir = "build"
+compatibility_date = "2026-12-01"

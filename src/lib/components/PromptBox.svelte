@@ -1,85 +1,64 @@
 <script>
-	let {
-		value = $bindable(''),
-		autoValue = '',
-		dirty = $bindable(false)
-	} = $props();
-
-	/** @type {HTMLTextAreaElement | null} */
-	let el = $state(null);
-
-	function adjustHeight() {
-		if (!el) return;
-		el.style.height = 'auto';
-		el.style.height = el.scrollHeight + 'px';
-	}
-
-	$effect(() => {
-		// Re-measure whenever value changes (incl. programmatic updates from autoValue).
-		void value;
-		setTimeout(adjustHeight, 0);
-	});
-
-	/** @param {Event & { currentTarget: HTMLTextAreaElement }} e */
-	function onInput(e) {
-		value = e.currentTarget.value;
-		dirty = value !== autoValue;
-	}
-
-	function reset() {
-		value = autoValue;
-		dirty = false;
-	}
+	/**
+	 * The prompt the choices build, shown as it will be sent. Typing in it overrides the built one until reset.
+	 * @type {{built: string, custom: string|null, max?: number}}
+	 */
+	let { built, custom = $bindable(null), max } = $props();
+	let text = $derived(custom ?? built);
+	let over = $derived(!!max && text.length > max);
 </script>
 
-<div class="field">
-	<div class="prompt-header">
-		<label class="field-label" for="prompt-textarea">Prompt</label>
-		{#if dirty}
-			<button type="button" class="btn btn-ghost reset-btn" onclick={reset}>
-				<iconify-icon icon="lucide:rotate-ccw"></iconify-icon>
-				Reset to auto
-			</button>
-		{:else}
-			<span class="field-help-inline">auto-generated from settings — edit to override</span>
-		{/if}
-	</div>
-	<textarea
-		bind:this={el}
-		id="prompt-textarea"
-		class="textarea prompt-textarea"
-		rows="3"
-		{value}
-		oninput={onInput}
-	></textarea>
-</div>
+<details class="pb" open>
+	<summary>
+		<span class="lab">Prompt <span class="val">{custom === null ? 'built from your choices' : 'edited by hand'}</span></span>
+		<span class="n" class:over>{text.length.toLocaleString()}{max ? ` / ${max.toLocaleString()}` : ''}</span>
+	</summary>
+	<textarea aria-label="Prompt" rows="7" value={text} oninput={(e) => (custom = e.currentTarget.value)}></textarea>
+	{#if custom !== null}
+		<div class="row">
+			<span class="hint">Your choices no longer change it.</span>
+			<button type="button" class="btn" onclick={() => (custom = null)}>Back to the built prompt</button>
+		</div>
+	{/if}
+</details>
 
 <style>
-	.prompt-header {
+	.pb {
 		display: flex;
-		align-items: baseline;
+		flex-direction: column;
+		gap: 6px;
+	}
+	summary {
+		display: flex;
 		justify-content: space-between;
-		gap: var(--space-2);
+		align-items: baseline;
+		cursor: pointer;
+		list-style: none;
+		margin-bottom: 5px;
 	}
-	.field-help-inline {
-		font-weight: var(--font-weight-normal);
-		color: var(--color-text-dimmed);
-		font-size: var(--font-size-xs);
+	summary::-webkit-details-marker {
+		display: none;
 	}
-	.prompt-textarea {
-		resize: none;
-		overflow: hidden;
-		font-family: var(--font-sans);
-		min-height: 5rem;
-		line-height: 1.45;
+	.n {
+		font-size: 11px;
+		color: var(--soft);
 	}
-	.reset-btn {
-		font-size: var(--font-size-xs);
-		padding: 0.125rem 0.5rem;
-		gap: 0.25rem;
+	.n.over {
+		color: #a1121a;
+		font-weight: 600;
 	}
-	.reset-btn :global(iconify-icon) {
-		font-size: 0.95em;
-		line-height: 0;
+	textarea {
+		width: 100%;
+		font: 11.5px/1.5 var(--mono);
+		border: 1px solid var(--line-2);
+		border-radius: var(--r);
+		padding: 7px 9px;
+		background: #fafaf8;
+		resize: vertical;
+	}
+	.row {
+		margin-top: 6px;
+		justify-content: space-between;
+		align-items: center;
 	}
 </style>

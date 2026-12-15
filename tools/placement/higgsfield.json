@@ -1,0 +1,90 @@
+{
+	"about": "Test inputs for issue #1, made on Higgsfield Nano Banana Pro (Unlimited). Two takes per setup; the picked one is used. Designs are original, in 2026 trending styles named by style only, never after a living artist.",
+	"save_to": "ref/placement/<folder>/<id>_<n>.png",
+	"setups": [
+		{
+			"id": "wrist",
+			"folder": "avatars",
+			"aspect": "3:4",
+			"prompt": "Close-up smartphone photo of the inside of an adult woman's left forearm and wrist, palm up, resting on a wooden table, soft window daylight. Light skin with natural texture, faint veins and fine hairs. No tattoos, no jewelry. A real, unedited phone photo."
+		},
+		{
+			"id": "forearm",
+			"folder": "avatars",
+			"aspect": "3:4",
+			"prompt": "Smartphone photo of an adult man's right forearm, outer side, held out toward the camera, shirt sleeve rolled to the elbow, warm indoor lamp light. Medium brown skin with visible arm hair. No tattoos. A real, unedited phone photo."
+		},
+		{
+			"id": "upperarm",
+			"folder": "avatars",
+			"aspect": "3:4",
+			"prompt": "Smartphone photo of an adult woman's left upper arm seen from the side, standing, sleeveless black top, arm relaxed by her side, plain wall behind, daylight. Dark skin with natural texture and sheen. Her face is out of frame. No tattoos. A real, unedited phone photo."
+		},
+		{
+			"id": "shoulder",
+			"folder": "avatars",
+			"aspect": "3:4",
+			"prompt": "Smartphone photo of an adult man's right shoulder and upper arm from a three-quarter back view, grey tank top, standing in a bathroom, overhead light. Light olive skin with a few freckles. His face is out of frame. No tattoos. A real, unedited phone photo."
+		},
+		{
+			"id": "hand",
+			"folder": "avatars",
+			"aspect": "3:4",
+			"prompt": "Close-up smartphone photo of the back of an adult man's left hand, fingers slightly apart, resting on dark fabric, daylight. Deep brown skin with knuckle creases. No tattoos, no rings. A real, unedited phone photo."
+		},
+		{
+			"id": "calf",
+			"folder": "avatars",
+			"aspect": "3:4",
+			"prompt": "Smartphone photo of an adult woman's right calf from the outer side, standing on a tiled floor, denim shorts, daylight. Medium tan skin. No tattoos. A real, unedited phone photo."
+		},
+		{
+			"id": "upperback",
+			"folder": "avatars",
+			"aspect": "3:4",
+			"prompt": "Smartphone photo of a shirtless adult man's upper back and shoulder blades, seen from behind, standing against a plain wall, daylight. Medium skin with a few moles. No tattoos. A real, unedited phone photo."
+		},
+		{
+			"id": "ribs",
+			"folder": "avatars",
+			"aspect": "3:4",
+			"prompt": "Smartphone photo of a shirtless adult man's left side and ribs, left arm raised with his hand behind his head, standing in a gym, overhead light. Light skin. His face is out of frame. No tattoos. A real, unedited phone photo."
+		},
+		{
+			"id": "florals",
+			"folder": "designs",
+			"aspect": "3:4",
+			"prompt": "Fine-line tattoo flash by a top contemporary tattoo artist: a slender bouquet of larkspur and sweet pea birth flowers, long stems tied with a thin ribbon, and the word \"Ana\" in tiny delicate lowercase script along one stem. Single-needle black linework with soft stipple shading and plenty of negative space. Scanned on plain white paper, centered, a flat scan, no shadows, nothing else on the page."
+		},
+		{
+			"id": "moth",
+			"folder": "designs",
+			"aspect": "1:1",
+			"prompt": "Micro-realism tattoo flash by a top contemporary tattoo artist: a death's-head hawkmoth with its wings spread, black and grey with smooth soft shading and fine detail in the wings and fur. Scanned on plain white paper, centered, a flat scan, no shadows, nothing else on the page."
+		},
+		{
+			"id": "moons",
+			"folder": "designs",
+			"aspect": "16:9",
+			"prompt": "Fine-line tattoo flash by a top contemporary tattoo artist: a horizontal row of seven moon phases, from new moon through full moon and back, small dotwork-shaded circles joined by one thin line with a few tiny stars. Single-needle black ink. Scanned on plain white paper, centered, a flat scan, no shadows, nothing else on the page."
+		},
+		{
+			"id": "butterfly",
+			"folder": "designs",
+			"aspect": "1:1",
+			"prompt": "Y2K-style tattoo flash by a top contemporary tattoo artist: a butterfly with chrome, iridescent wings in pale blue, lilac and silver, a crisp black outline and glossy highlights. Scanned on plain white paper, centered, a flat scan, no shadows, nothing else on the page."
+		},
+		{
+			"id": "panther",
+			"folder": "designs",
+			"aspect": "1:1",
+			"prompt": "Neo-traditional tattoo flash by a top contemporary tattoo artist: a snarling black panther head framed by two peonies and leaves, bold clean outlines, a rich palette of deep teal, burgundy, mustard and soft pink with smooth colour blends. Scanned on plain white paper, centered, a flat scan, no shadows, nothing else on the page."
+		},
+		{
+			"id": "sigil",
+			"folder": "designs",
+			"aspect": "9:16",
+			"prompt": "Blackwork tattoo flash by a top contemporary tattoo artist in the cybersigilism style: a tall, narrow, symmetrical composition of sharp thorny curves in solid black with thin trailing lines, made to run down a spine or over a shoulder. Scanned on plain white paper, centered, a flat scan, no shadows, nothing else on the page."
+		}
+	]
+}
