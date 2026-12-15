@@ -14,7 +14,8 @@
 		"test": "vitest run",
 		"verify": "node tools/verify/drive.mjs",
 		"deploy": "vite build && CLOUDFLARE_ACCOUNT_ID=3b7559185e3d305e832d80e05d997b68 wrangler pages deploy build --project-name flash-to-skin --branch main --profile vadenuezmx",
-		"cf": "CLOUDFLARE_ACCOUNT_ID=3b7559185e3d305e832d80e05d997b68 wrangler --profile vadenuezmx"
+		"cf": "CLOUDFLARE_ACCOUNT_ID=3b7559185e3d305e832d80e05d997b68 wrangler --profile vadenuezmx",
+		"og": "node tools/og/build.mjs"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.3",
