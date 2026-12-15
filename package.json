@@ -6,14 +6,14 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
-		"preview": "vite build && wrangler dev --port 8788",
+		"preview": "vite build && wrangler pages dev build --port 8788",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
 		"format": "prettier --write .",
 		"lint": "prettier --check . && eslint .",
 		"test": "vitest run",
 		"verify": "node tools/verify/drive.mjs",
-		"deploy": "vite build && CLOUDFLARE_ACCOUNT_ID=3b7559185e3d305e832d80e05d997b68 wrangler deploy --profile vadenuezmx",
+		"deploy": "vite build && CLOUDFLARE_ACCOUNT_ID=3b7559185e3d305e832d80e05d997b68 wrangler pages deploy build --project-name flash-to-skin --branch main --profile vadenuezmx",
 		"cf": "CLOUDFLARE_ACCOUNT_ID=3b7559185e3d305e832d80e05d997b68 wrangler --profile vadenuezmx"
 	},
 	"devDependencies": {

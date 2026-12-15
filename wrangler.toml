@@ -1,0 +1,7 @@
+# Cloudflare Pages project (classic Pages, at flash-to-skin.pages.dev): a static single-page app, no server code;
+# the browser calls Kie or Google with the user's own key. Wrangler 4.173 hands new Pages projects to Workers unless
+# created with --force (done once, 15 Dec 2026); deploys to it need no flag. Deploy with `pnpm run deploy` (personal
+# account, auth profile vadenuezmx), after Kevin's local QA.
+name = "flash-to-skin"
+pages_build_output_dir = "build"
+compatibility_date = "2026-12-01"
