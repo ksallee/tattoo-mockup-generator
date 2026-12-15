@@ -45,3 +45,13 @@ export function parseGoogle(r) {
 	}
 	throw new Error(c?.finishReason && c.finishReason !== 'STOP' ? `Google returned no image (${c.finishReason})` : 'Google returned no image');
 }
+
+export const GOOGLE_API = 'https://generativelanguage.googleapis.com/v1beta';
+
+/** Why Google refused a call, or null when it did not. @param {number} status @param {any} body */
+export function googleFailure(status, body) {
+	if (status < 400) return null;
+	const said = body?.error?.message;
+	if (status === 400 && /API key/i.test(said ?? '')) return 'Google refused this key';
+	return `Google: ${said ?? `HTTP ${status}`}`;
+}

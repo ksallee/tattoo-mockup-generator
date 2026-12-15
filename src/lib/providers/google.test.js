@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
-import { googleRequest, parseGoogle, inlinePart } from './google.js';
+import { googleRequest, parseGoogle, inlinePart, googleFailure } from './google.js';
 
 const PNG = 'data:image/png;base64,iVBORw0KGgo=';
 const JPG = 'data:image/jpeg;base64,/9j/4AAQ';
@@ -56,5 +56,20 @@ describe('parseGoogle', () => {
 			})
 		);
 		expect(() => parseGoogle({})).toThrow(/no image/);
+	});
+});
+
+describe('googleFailure', () => {
+	it('is nothing on success', () => {
+		expect(googleFailure(200, { candidates: [] })).toBeNull();
+	});
+
+	it('says a refused key plainly', () => {
+		expect(googleFailure(400, { error: { message: 'API key not valid. Please pass a valid API key.' } })).toBe('Google refused this key');
+	});
+
+	it('passes Google’s own words on, or the status', () => {
+		expect(googleFailure(429, { error: { message: 'Resource has been exhausted' } })).toBe('Google: Resource has been exhausted');
+		expect(googleFailure(503, null)).toBe('Google: HTTP 503');
 	});
 });

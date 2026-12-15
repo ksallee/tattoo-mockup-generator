@@ -70,7 +70,7 @@
 				<button type="button" class="btn" onclick={() => (shown = !shown)}>{shown ? 'Hide' : 'Show'}</button>
 				<a class="btn" href={provider.keyUrl} target="_blank" rel="noopener noreferrer">Get a key ↗</a>
 			</div>
-			<p class="hint">Kept in this browser only. Each request carries it to our server, which passes it to {provider.label} and keeps nothing.</p>
+			<p class="hint">Kept in this browser only, and sent only to {provider.label}: this app has no server in between.</p>
 		</div>
 
 		<div class="row status">

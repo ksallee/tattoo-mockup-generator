@@ -11,7 +11,7 @@ Run the committed drive:
 pnpm verify
 ```
 
-- It starts its own dev server on port 5193 with `KIE_FAKE=1`, so nothing is spent. A fake task returns its first input image, so the "placed" result is the painted photo the app sent, which lets the drive check that the zone really reached the model's input.
+- It starts its own dev server on port 5193 with `VITE_FAKE=1`: the browser talks to a local fake instead of Kie or Google, so nothing is spent. A fake task returns its first input image, so the "placed" result is the painted photo the app sent, which lets the drive check that the zone really reached the model's input.
 - It drives a fresh browser profile in your installed Chrome at 1920 × 1080:
   1. Design: an idea and a style chip, generate, star a result, open it full screen, then generate a sheet of 4, find the designs on it and cut one out.
   2. Body: generate a photo and use it.
@@ -28,6 +28,6 @@ The real thing, on Kie, one image per step, about $0.13:
 pnpm verify -- --real
 ```
 
-It needs `KIE_API_KEY` in the environment, which the drive puts into the app's Settings like a user would (the server holds no key), and Kevin's go in the session, since it spends credits.
+It needs `KIE_API_KEY` in the environment, which the drive puts into the app's Settings like a user would (the app has no server key; the browser calls Kie directly), and Kevin's go in the session, since it spends credits.
 
 A change that breaks the drive fixes the drive in the same PR.

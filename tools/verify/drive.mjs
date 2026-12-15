@@ -1,5 +1,5 @@
 // End-to-end drive of the real app: Design → Body → Place → Adjust, in Chrome at 1920 × 1080.
-// Default: its own dev server with KIE_FAKE=1, nothing spent. --real: Kie with the key in KIE_API_KEY, put into the
+// Default: its own dev server with VITE_FAKE=1, nothing spent. --real: Kie with the key in KIE_API_KEY, put into the
 // app's Settings the way a user would; one image per step, about $0.13; run it only with Kevin's go.
 // Prints what it read back as JSON; exits 1 if any check failed. Screenshots go to ref/verify/<time>/.
 import { spawn } from 'node:child_process';
@@ -25,9 +25,9 @@ function check(what, ok, got) {
 const env = { ...process.env };
 const KEY = process.env.KIE_API_KEY ?? '';
 if (REAL && !KEY) throw new Error('--real needs KIE_API_KEY in the environment');
-delete env.KIE_API_KEY; // the server never holds a key: it uses the one the browser sends
-if (REAL) delete env.KIE_FAKE;
-else env.KIE_FAKE = '1';
+delete env.KIE_API_KEY; // the app has no server key: the browser sends the user's own straight to the provider
+if (REAL) delete env.VITE_FAKE;
+else env.VITE_FAKE = '1';
 // Vite itself, in its own process group, so stopping the drive stops the server and frees the port.
 env.SVELTEKIT_OUT_DIR = '.svelte-kit-verify'; // its own build folder: a drive never reloads the dev server Kevin has open
 const server = spawn('node_modules/.bin/vite', ['dev', '--port', String(PORT), '--strictPort'], { env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
