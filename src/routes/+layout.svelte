@@ -39,13 +39,8 @@
 	];
 </script>
 
-<svelte:head>
-	<title>Tattoo mockup</title>
-	<meta name="description" content="Design tattoo flash, pick the skin, paint the spot, and see the tattoo placed by Nano Banana 3." />
-</svelte:head>
-
 <header class="top">
-	<a class="mark" href="/">tattoo mockup</a>
+	<a class="mark" href="/">flash to skin</a>
 	<nav aria-label="Steps">
 		{#each steps as s (s.href)}
 			<a href={s.href} aria-current={page.url.pathname === s.href ? 'page' : undefined}><span>{s.n}</span>{s.label}</a>
