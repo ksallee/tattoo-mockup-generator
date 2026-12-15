@@ -1,0 +1,36 @@
+{
+	"about": "Issue #1, round 2 designs: one artist's post as a style reference, a new subject. Higgsfield Nano Banana Pro, Unlimited, two takes each. References are in ref/placement/style-refs/round2/ (not in git); the artists are listed in its artists.md.",
+	"save_to": "ref/placement/designs/<id>_<n>.png",
+	"setups": [
+		{
+			"id": "sticker-axolotl",
+			"ref": "ref/placement/style-refs/round2/mr.sticker.tattoo/1.jpg",
+			"aspect": "1:1",
+			"prompt": "Image 1 is a tattoo by another artist, shown only for its style. Make a new tattoo design in exactly that style: a bold cartoon drawn as a glossy die-cut sticker, with a thick silver-white sticker border, a soft drop shadow, a white gloss streak and saturated colour. The subject: a pink axolotl grinning and giving a thumbs up. Do not copy the character, subject or composition of image 1. Show it as a digital tattoo flash file: the whole design on a pure white background, flat, not a photo of paper, no paper texture, no skin, nothing else."
+		},
+		{
+			"id": "neon-hummingbird",
+			"ref": "ref/placement/style-refs/round2/pureum_tattoo/1.jpg",
+			"aspect": "1:1",
+			"prompt": "Image 1 is a tattoo by another artist, shown only for its style. Make a new tattoo design in exactly that style: a neon sign drawn in glowing tube lines of pink, blue, orange and green, each line with a soft coloured glow and a bright core, no black outline. The subject: a hummingbird drinking from a hibiscus flower. Do not copy the subject or composition of image 1. Show it as a digital tattoo flash file: the whole design on a pure white background, flat, not a photo of paper, no paper texture, no skin, nothing else."
+		},
+		{
+			"id": "chrome-snake",
+			"ref": "ref/placement/style-refs/round2/kaplan.tattoo/1.jpg",
+			"aspect": "1:1",
+			"prompt": "Image 1 is a tattoo by another artist, shown only for its style. Make a new tattoo design in exactly that style: black-and-grey chrome, mirror-polished metal with hard reflections, deep blacks and crisp white highlights, fine engraved filigree on the surface. The subject: a chrome snake coiled into a figure eight, biting its own tail. Do not copy the subject or composition of image 1. Show it as a digital tattoo flash file: the whole design on a pure white background, flat, not a photo of paper, no paper texture, no skin, nothing else."
+		},
+		{
+			"id": "collage-jaguar",
+			"ref": "ref/placement/style-refs/round2/ta2pawel/2.jpg",
+			"aspect": "3:4",
+			"prompt": "Image 1 is a tattoo design by another artist, shown only for its style. Make a new tattoo design in exactly that style: a black-and-grey realistic collage with bold red slashes and splatters, ruled construction lines, small geometric marks and torn typewriter-style type. The subject: an ancient Maya stone jaguar head, a crow in flight and a broken column, with the word \"tiempo\" in the type. Do not copy the subjects, text or composition of image 1. Tall and narrow, made to run down a back or ribs. Show it as a digital tattoo flash file: the whole design on a pure white background, flat, not a photo of paper, no paper texture, no skin, nothing else."
+		},
+		{
+			"id": "glow-swallow",
+			"ref": "ref/placement/style-refs/round2/mikestockings/1.jpg",
+			"aspect": "1:1",
+			"prompt": "Image 1 is a tattoo by another artist, shown only for its style. Make a new tattoo design in exactly that style: bold traditional tattooing with heavy black outlines and solid fills, set inside a solid saturated red glow halo, with details drawn as thin white neon lines over the glow. The subject: a swallow in flight carrying a dagger. Do not copy the subject or composition of image 1. Show it as a digital tattoo flash file: the whole design on a pure white background, flat, not a photo of paper, no paper texture, no skin, nothing else."
+		}
+	]
+}

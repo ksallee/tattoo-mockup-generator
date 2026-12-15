@@ -4,8 +4,12 @@ node_modules
 .env.*
 !.env.example
 .svelte-kit
+.svelte-kit-verify
 build
 .vercel
 .idea
 .vscode
 *.log
+
+# test inputs and outputs (large, not in git)
+ref/

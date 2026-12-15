@@ -1,0 +1,1502 @@
+{
+	"about": "The quick choices of the Design and Body steps. Researched 15 Dec 2026 against Google's Nano Banana 3 prompting guide and current tattoo practice; promptGuide holds the wording rules the builders follow, sources the pages they came from.",
+	"promptGuide": [
+		{
+			"rule": "Write one narrative scene, not a keyword list: subject, action, location or context, composition, then style and specs.",
+			"why": "Google's Nano Banana 3 guide: \"Write a narrative scene, not keywords: Follow [Subject] + [Action] + [Location/context] + [Composition] + [Style/specs].\" Chip phrases should therefore be clauses that slot into a sentence, not tags joined by commas.",
+			"source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana"
+		},
+		{
+			"rule": "Describe what you want positively; keep negatives for a short final list of clean exclusions (no watermark, no logos, no extra text).",
+			"why": "\"Favor positive framing — with targeted exceptions: Describe 'empty cobblestone street' rather than 'no cars,' saving negatives for clean exclusions ('no logos, no watermarks') and removals.\" The Gemini API docs call this a semantic negative prompt. The current flash prompt's 18-item STRICT NEGATIVES block runs against this.",
+			"source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana"
+		},
+		{
+			"rule": "For photorealism write a photographer's brief: camera, lens, film or sensor, light, and concrete imperfect texture, plus a short 'Avoid:' line.",
+			"why": "\"Name the camera, lens, film stock, light, and imperfect texture, plus a short avoid list\", e.g. \"Visible skin pores, natural fabric weave, and creases. Avoid: airbrushed skin, HDR, CGI sheen, stock-photo posing.\" The Gemini API docs also say: \"Use photographic and cinematic language to control the composition.\"",
+			"source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana"
+		},
+		{
+			"rule": "To stop plastic-looking people, name the skin texture and how the light falls on skin.",
+			"why": "Quick fix in the NB3 guide: \"People look plastic or pasted onto the background: Describe concrete skin texture ('fine lines, pores, natural freckles, prominent film texture') ... and specify how the scene's light bounces on skin, hair, and eyes.\"",
+			"source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana"
+		},
+		{
+			"rule": "Refer to inputs by number and give each a role, including what not to copy from it (\"image 1 is the skin photo; take only the design from image 2, not its paper\").",
+			"why": "\"Label reference images by role, and what not to copy. Separate talent, palette, props, and location into clear numbered roles so unwanted backgrounds or lighting don't bleed in.\" Example: \"the pleated black wool midi skirt from image 2\".",
+			"source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana"
+		},
+		{
+			"rule": "Give colours as HEX values paired with a colour name (e.g. \"scarlet red #C8102E\").",
+			"why": "NB3 guide: \"Replace vague adjectives ('brand red,' 'clean serif') with HEX values\". NB3 lists \"Apply HEX colors (such as #1626C7)\" as a new capability. For Seedream, fal advises a name plus the hex: \"#FF006E hot pink works better than #FF006E alone.\"",
+			"source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana"
+		},
+		{
+			"rule": "For isolated flat artwork, describe the isolation itself: \"isolated\", \"generous margin on all sides\", \"crisp edges\", \"no cast shadow\". Leave out backdrop words such as floor, table or plinth.",
+			"why": "\"Avoid backdrop words, and choose your shadow style. Mentioning a floor or plinth competes with transparency. For clean stickers ... add 'no cast shadow'\". The sticker example reads \"Crisp edges, generous margin on all sides\". The Gemini API sticker template says \"The background must be white.\"",
+			"source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana"
+		},
+		{
+			"rule": "When the API has a mode for it (transparent background, aspect ratio, SVG), turn it on and repeat it in the prompt. Never write 'checkerboard'.",
+			"why": "Habit 3: \"Use the right mode alongside your prompt ... turn them on and reinforce them in your prompt rather than relying on text alone.\" Gemini docs: \"Avoid mentioning 'checkerboard': The model can paint gray-and-white squares into the RGB pixels.\" NB3 supports a transparent background, and its output must be PNG.",
+			"source": "https://aistudio.google.com/docs/image-generation"
+		},
+		{
+			"rule": "State the purpose of the image (e.g. \"a placement reference photo for a tattoo consultation\", \"a scanned tattoo flash sheet\").",
+			"why": "Gemini API best practice \"Provide Context and Intent\": \"'Create a logo for a high-end, minimalist skincare brand' will yield better results than just 'Create a logo.'\"",
+			"source": "https://aistudio.google.com/docs/image-generation"
+		},
+		{
+			"rule": "Name every light source in a photo prompt.",
+			"why": "Quick fix for phantom light: \"Name every light source\" and add \"no logos, no extra text.\" Each lighting chip should therefore name one concrete source and its direction.",
+			"source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana"
+		},
+		{
+			"rule": "End every edit (the Place step) with a keep clause: list what must stay identical, then 'Change nothing else.'",
+			"why": "Habit 1: \"End every edit with a keep clause: Name what must stay identical ('Keep the architecture, lighting, rug, and camera angle unchanged. Change nothing else.').\"",
+			"source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana"
+		},
+		{
+			"rule": "Write prompts as natural sentences like a brief to a human artist, not as tag soup. On Seedream, break long prompts into labelled blocks (SUBJECT, STYLE, CONSTRAINTS) and swap mood words for details a camera could see.",
+			"why": "Google AI dev guide: stop using \"tag soups\" and write the way a creative director briefs an artist. Picsart says Seedream \"responds best to descriptive sentences, not comma-separated keyword tags\". The OpenArt Seedream 5.5 guide (Nov 2026) recommends labelled blocks and concrete detail.",
+			"source": "https://dev.to/googleai/nano-banana-pro-prompting-guide-strategies-1h9n"
+		}
+	],
+	"styles": [
+		{
+			"value": "american-traditional",
+			"label": "Traditional",
+			"group": "Classic",
+			"phrase": "American traditional flash: heavy uniform black outlines, solid black shading, a few flat saturated fills, bold iconic shapes readable from across a room"
+		},
+		{
+			"value": "neo-traditional",
+			"label": "Neo-trad",
+			"group": "Classic",
+			"phrase": "neo-traditional: bold outlines with varied line weight, rich blended shading, ornate decorative framing, graceful curves and dimensional illustrative depth"
+		},
+		{
+			"value": "japanese",
+			"label": "Japanese",
+			"group": "Classic",
+			"phrase": "Japanese irezumi: bold black outlines, flowing wind bars and stylised waves, smooth gradient shading, classical motifs composed to follow the body's flow"
+		},
+		{
+			"value": "chicano",
+			"label": "Chicano",
+			"group": "Classic",
+			"phrase": "Chicano black and grey: smooth single-needle grey gradients, fine crisp outlines, polished soft shading, flowing script and devotional portrait elements"
+		},
+		{
+			"value": "script",
+			"label": "Script",
+			"group": "Classic",
+			"phrase": "script lettering: elegant flowing cursive with confident tapered strokes, consistent slant, generous spacing and crisp clean letterforms"
+		},
+		{
+			"value": "fine-line",
+			"label": "Fine line",
+			"group": "Fine & minimal",
+			"phrase": "fine line: single-needle hairline linework, delicate even strokes, minimal soft shading, airy open composition with plenty of empty space"
+		},
+		{
+			"value": "micro-realism",
+			"label": "Micro-realism",
+			"group": "Fine & minimal",
+			"phrase": "micro-realism: tiny photographic detail in soft black and grey, smooth tonal gradients, crisp fine highlights, compact composition about the size of a coin"
+		},
+		{
+			"value": "single-line",
+			"label": "Single line",
+			"group": "Fine & minimal",
+			"phrase": "single-line drawing: one continuous unbroken line of even weight forming the whole image, fluid and minimal, open shapes, pure linework"
+		},
+		{
+			"value": "minimalist",
+			"label": "Minimalist",
+			"group": "Fine & minimal",
+			"phrase": "minimalist: a few clean confident lines and simple flat shapes, small scale, generous empty space, symbol-like clarity"
+		},
+		{
+			"value": "handpoke",
+			"label": "Handpoke",
+			"group": "Fine & minimal",
+			"phrase": "hand-poked: lines and fills built from visible individual dots, slightly irregular and soft-edged, small charming imagery with a raw handmade feel"
+		},
+		{
+			"value": "fine-ornamental",
+			"label": "Jewellery",
+			"group": "Fine & minimal",
+			"phrase": "fine-line jewellery style: delicate dotted chains, tiny beads, filigree and drop pendants, symmetrical and graceful like a drawn necklace"
+		},
+		{
+			"value": "fine-line-colour",
+			"label": "Fine colour",
+			"group": "Fine & minimal",
+			"phrase": "fine-line colour: hairline outlines filled with soft translucent colour washes and gentle gradients, small delicate compositions"
+		},
+		{
+			"value": "blackwork",
+			"label": "Blackwork",
+			"group": "Black",
+			"phrase": "blackwork: bold saturated solid black fills, strong graphic shapes, crisp edges, high contrast between black areas and open negative space"
+		},
+		{
+			"value": "black-grey-realism",
+			"label": "B&G realism",
+			"group": "Black",
+			"phrase": "black and grey realism: photographic subject in smooth grey gradients, deep rich blacks, crisp white highlights, soft focus falloff for depth"
+		},
+		{
+			"value": "dotwork",
+			"label": "Dotwork",
+			"group": "Black",
+			"phrase": "dotwork: shading built entirely from fine stippled dots, gradients running from dense to sparse, precise outlines and soft grainy tones"
+		},
+		{
+			"value": "geometric",
+			"label": "Geometric",
+			"group": "Black",
+			"phrase": "geometric: precise ruler-straight lines, circles and polygons, perfect symmetry, crisp even line weight with occasional dot-shaded fills"
+		},
+		{
+			"value": "mandala",
+			"label": "Mandala",
+			"group": "Black",
+			"phrase": "mandala and sacred geometry: concentric radially symmetrical patterns, rings of petals, flower-of-life lattices, fine lines with dotwork shading"
+		},
+		{
+			"value": "ornamental",
+			"label": "Ornamental",
+			"group": "Black",
+			"phrase": "ornamental: lace-like filigree, scrolls, beads and pendant drops in a symmetrical decorative layout shaped to wrap the body like jewellery"
+		},
+		{
+			"value": "etching",
+			"label": "Etching",
+			"group": "Black",
+			"phrase": "etching and engraving: fine parallel hatching and cross-hatching for tone, antique copperplate and woodcut print look, crisp black lines"
+		},
+		{
+			"value": "neo-tribal",
+			"label": "Neo-tribal",
+			"group": "Black",
+			"phrase": "neo-tribal: bold flowing solid black shapes with sharp tapered points, sweeping symmetrical curves, sculptural modern take on 90s tribal"
+		},
+		{
+			"value": "negative-space",
+			"label": "Negative space",
+			"group": "Black",
+			"phrase": "negative space: the motif left open and bare inside a surrounding solid black fill, clean sharp edges, bold silhouette contrast"
+		},
+		{
+			"value": "trash-polka",
+			"label": "Trash polka",
+			"group": "Black",
+			"phrase": "trash polka: realistic black imagery collaged with bold red brush smears, splatters, typographic fragments and chaotic graphic shapes"
+		},
+		{
+			"value": "blackletter",
+			"label": "Blackletter",
+			"group": "Black",
+			"phrase": "blackletter lettering: heavy Old English gothic letterforms, sharp angular strokes, ornate capitals with flourishes, dense solid black"
+		},
+		{
+			"value": "celtic",
+			"label": "Celtic",
+			"group": "Black",
+			"phrase": "Celtic knotwork: continuous interlaced bands weaving over and under, closed loops and spirals, symmetrical layout, crisp even outlines"
+		},
+		{
+			"value": "norse",
+			"label": "Norse",
+			"group": "Black",
+			"phrase": "Norse: Viking-age knotwork, runic bands and stylised interlaced beasts, bold black ornament with a carved-wood feel"
+		},
+		{
+			"value": "polynesian",
+			"label": "Polynesian",
+			"group": "Black",
+			"phrase": "Polynesian-inspired: bold solid black bands of repeating geometric motifs, shark teeth, waves and spearheads, arranged to follow muscle contours"
+		},
+		{
+			"value": "dark-art",
+			"label": "Dark art",
+			"group": "Black",
+			"phrase": "dark art: gothic horror imagery in heavy black and grey, deep shadows, gritty texture, skulls and occult symbolism, moody contrast"
+		},
+		{
+			"value": "colour-realism",
+			"label": "Colour realism",
+			"group": "Colour",
+			"phrase": "colour realism: photographic subject in smooth blended colour, true-to-life lighting and highlights, soft depth, outlines almost invisible"
+		},
+		{
+			"value": "no-line-colour",
+			"label": "No-line colour",
+			"group": "Colour",
+			"phrase": "outline-free colour: shapes built only from blended colour, soft gradients and bright highlights, painterly and glossy, edges defined by tone"
+		},
+		{
+			"value": "watercolor",
+			"label": "Watercolour",
+			"group": "Colour",
+			"phrase": "watercolour: loose translucent washes bleeding past the edges, soft blooms and splashes, delicate drips, light sketchy linework anchoring the shape"
+		},
+		{
+			"value": "new-school",
+			"label": "New school",
+			"group": "Colour",
+			"phrase": "new school: exaggerated cartoon proportions, thick bold outlines, bright saturated colour with heavy highlights, playful dimensional energy"
+		},
+		{
+			"value": "pop-art",
+			"label": "Pop art",
+			"group": "Colour",
+			"phrase": "pop art: comic-book Ben-Day halftone dots, thick black outlines, flat bold colour blocks, punchy graphic contrast"
+		},
+		{
+			"value": "stained-glass",
+			"label": "Stained glass",
+			"group": "Colour",
+			"phrase": "stained glass: imagery divided into bold black lead-line segments, each filled with flat luminous colour, symmetrical church-window framing"
+		},
+		{
+			"value": "illustrative",
+			"label": "Illustrative",
+			"group": "Illustrative",
+			"phrase": "illustrative: storybook-style drawing with confident varied linework, textured hatching and stipple shading, rich detail, balanced composition"
+		},
+		{
+			"value": "sketch",
+			"label": "Sketch",
+			"group": "Illustrative",
+			"phrase": "sketch: loose pencil-like construction lines left visible, overlapping strokes, rough hatching, the look of an unfinished drawing"
+		},
+		{
+			"value": "botanical",
+			"label": "Botanical",
+			"group": "Illustrative",
+			"phrase": "botanical illustration: precise scientific-plate linework of stems, leaves and petals, fine hatching, elegant vertical arrangement"
+		},
+		{
+			"value": "art-nouveau",
+			"label": "Art Nouveau",
+			"group": "Illustrative",
+			"phrase": "Art Nouveau: flowing whiplash curves, decorative floral borders and halos, elegant framed figures, Mucha-inspired poster composition"
+		},
+		{
+			"value": "surrealism",
+			"label": "Surreal",
+			"group": "Illustrative",
+			"phrase": "surrealism: dreamlike impossible scenes, melting and morphing forms, unexpected scale, smooth realistic shading of unreal subjects"
+		},
+		{
+			"value": "biomech",
+			"label": "Biomech",
+			"group": "Illustrative",
+			"phrase": "biomechanical: organic flesh and bone fused with pistons, cables and plating, deep shadowed 3D depth, flowing Giger-like forms"
+		},
+		{
+			"value": "anime",
+			"label": "Anime",
+			"group": "Illustrative",
+			"phrase": "anime and manga: crisp clean ink lines, cel-shaded flat tones and screentone halftone, expressive characters, dynamic speed-line energy"
+		},
+		{
+			"value": "rubber-hose",
+			"label": "Retro cartoon",
+			"group": "Illustrative",
+			"phrase": "1930s rubber-hose cartoon: bendy noodle limbs, pie-cut eyes, white gloves, thick uniform outlines, flat simple fills, vintage animation charm"
+		},
+		{
+			"value": "ink-wash",
+			"label": "Ink wash",
+			"group": "Illustrative",
+			"phrase": "sumi-e ink wash: loose expressive brush strokes, graded grey washes from wet to dry, calligraphic energy, generous empty space"
+		},
+		{
+			"value": "cyber-sigilism",
+			"label": "Cyber-sigilism",
+			"group": "Trending",
+			"phrase": "cyber-sigilism: thin sharp spiky black lines, symmetrical thorn- and vein-like tendrils, barbed points, futuristic tribal with an elongated vertical flow"
+		},
+		{
+			"value": "ignorant",
+			"label": "Ignorant",
+			"group": "Trending",
+			"phrase": "ignorant style: deliberately naive doodle drawing, wobbly bold black lines, flat simple shapes, childlike humour, sparse and spontaneous"
+		},
+		{
+			"value": "sticker",
+			"label": "Sticker",
+			"group": "Trending",
+			"phrase": "sticker style: a small stand-alone motif with a bold outline inside a thick even white die-cut contour, flat bright fills, decal look"
+		},
+		{
+			"value": "chrome",
+			"label": "Chrome Y2K",
+			"group": "Trending",
+			"phrase": "chrome Y2K: liquid-metal surfaces with mirror-like reflections, sharp white glints, silver-grey gradients, sparkles, stars and butterfly motifs"
+		},
+		{
+			"value": "patchwork",
+			"label": "Patchwork",
+			"group": "Trending",
+			"phrase": "patchwork: a cluster of small unrelated stand-alone pieces in one shared style and palette, evenly spaced like a collected sticker sheet"
+		},
+		{
+			"value": "embossed",
+			"label": "Embossed",
+			"group": "Trending",
+			"phrase": "embossed: the design rendered as raised 3D relief with soft cast shadows and highlights, like pressed leather or carved stone"
+		},
+		{
+			"value": "abstract-brush",
+			"label": "Abstract brush",
+			"group": "Trending",
+			"phrase": "abstract brushstroke: bold sweeping paint strokes and splatters behind a fine-lined subject, dynamic movement, rough dry-brush texture"
+		}
+	],
+	"inks": [
+		{
+			"value": "auto",
+			"label": "Auto",
+			"phrase": ""
+		},
+		{
+			"value": "black",
+			"label": "Black",
+			"phrase": "solid black ink only, deep and fully saturated",
+			"swatch": [
+				"#0b0b0b",
+				"#2a2a2a"
+			],
+			"isColor": false
+		},
+		{
+			"value": "black-grey",
+			"label": "Black & grey",
+			"phrase": "black and grey wash: deep black with smooth diluted grey gradients from charcoal to pale silver",
+			"swatch": [
+				"#111111",
+				"#5c5c5c",
+				"#a8a8a8",
+				"#d9d9d9"
+			],
+			"isColor": false
+		},
+		{
+			"value": "black-red",
+			"label": "Black + red",
+			"phrase": "black linework and shading with scarlet red #C8102E as the single accent colour",
+			"swatch": [
+				"#111111",
+				"#c8102e"
+			],
+			"isColor": true
+		},
+		{
+			"value": "red",
+			"label": "Red ink",
+			"phrase": "red ink only: crimson #B3121F linework and shading with lighter rose tints for soft tones",
+			"swatch": [
+				"#b3121f",
+				"#e0525b",
+				"#f2a3a8"
+			],
+			"isColor": true
+		},
+		{
+			"value": "traditional",
+			"label": "Trad palette",
+			"phrase": "classic flash palette: black outlines with flat fills of red #C8102E, green #1E7B34, yellow #F2B705 and warm skin tone",
+			"swatch": [
+				"#111111",
+				"#c8102e",
+				"#1e7b34",
+				"#f2b705"
+			],
+			"isColor": true
+		},
+		{
+			"value": "full-colour",
+			"label": "Full colour",
+			"phrase": "full colour ink, bright and saturated, colours chosen to suit the subject",
+			"swatch": [
+				"#e63946",
+				"#f4a261",
+				"#2a9d8f",
+				"#457b9d"
+			],
+			"isColor": true
+		},
+		{
+			"value": "rainbow",
+			"label": "Rainbow",
+			"phrase": "vibrant rainbow spectrum of red, orange, yellow, green, blue and violet in smooth blended bands",
+			"swatch": [
+				"#e63946",
+				"#f9c74f",
+				"#43aa8b",
+				"#577590"
+			],
+			"isColor": true
+		},
+		{
+			"value": "pastel",
+			"label": "Soft pastel",
+			"phrase": "soft pastel palette: dusty lavender #B9A7D6, baby blue #A9CBE8, peach blush #F4C2A8 and muted mint #B5DCC6",
+			"swatch": [
+				"#b9a7d6",
+				"#a9cbe8",
+				"#f4c2a8",
+				"#b5dcc6"
+			],
+			"isColor": true
+		},
+		{
+			"value": "earth",
+			"label": "Earth tones",
+			"phrase": "earthy palette: terracotta #C0623B, sienna #8A4B2A, olive green #6B7A3A and mustard #C99A2E",
+			"swatch": [
+				"#c0623b",
+				"#8a4b2a",
+				"#6b7a3a",
+				"#c99a2e"
+			],
+			"isColor": true
+		},
+		{
+			"value": "jewel",
+			"label": "Jewel tones",
+			"phrase": "jewel-tone palette: sapphire #1F4E99, emerald #0F7B5A, ruby #A4161A and amethyst #6A3D9A, deep and rich",
+			"swatch": [
+				"#1f4e99",
+				"#0f7b5a",
+				"#a4161a",
+				"#6a3d9a"
+			],
+			"isColor": true
+		},
+		{
+			"value": "neon",
+			"label": "Neon",
+			"phrase": "neon palette: electric pink #FF2E93, cyan #00E5FF, acid lime #B6FF1A and violet #8A2BE2, glowing and high contrast",
+			"swatch": [
+				"#ff2e93",
+				"#00e5ff",
+				"#b6ff1a",
+				"#8a2be2"
+			],
+			"isColor": true
+		},
+		{
+			"value": "ocean",
+			"label": "Ocean teal",
+			"phrase": "ocean palette: teal #0E7C7B, turquoise #2EC4B6 and seafoam #9BE3C9, shaded with deep navy #14213D",
+			"swatch": [
+				"#0e7c7b",
+				"#2ec4b6",
+				"#9be3c9",
+				"#14213d"
+			],
+			"isColor": true
+		},
+		{
+			"value": "sunset",
+			"label": "Sunset",
+			"phrase": "sunset gradient palette: tangerine #F77F00, coral pink #F25C78, magenta #C9184A and deep purple #5A189A",
+			"swatch": [
+				"#f77f00",
+				"#f25c78",
+				"#c9184a",
+				"#5a189a"
+			],
+			"isColor": true
+		},
+		{
+			"value": "vintage",
+			"label": "Vintage",
+			"phrase": "muted vintage palette: faded brick red #A4493D, ochre #C8963E, sage #8A9A7B and sepia brown #6F4E37, soft and aged",
+			"swatch": [
+				"#a4493d",
+				"#c8963e",
+				"#8a9a7b",
+				"#6f4e37"
+			],
+			"isColor": true
+		},
+		{
+			"value": "mono-blue",
+			"label": "Blue ink",
+			"phrase": "monochrome blue ink in shades from pale sky blue #BFD7F2 to deep navy #1B2F6B",
+			"swatch": [
+				"#bfd7f2",
+				"#4a78c2",
+				"#1b2f6b"
+			],
+			"isColor": true
+		},
+		{
+			"value": "black-gold",
+			"label": "Black + gold",
+			"phrase": "black ink with warm golden-ochre #C99A2E accents",
+			"swatch": [
+				"#111111",
+				"#c99a2e"
+			],
+			"isColor": true
+		},
+		{
+			"value": "chrome",
+			"label": "Chrome",
+			"phrase": "chrome palette: cool silver greys from near-white #F2F4F7 to graphite #2B2F36, crisp white highlights, a faint blue-violet sheen",
+			"swatch": [
+				"#f2f4f7",
+				"#b8c0cc",
+				"#6b7280",
+				"#2b2f36"
+			],
+			"isColor": true
+		},
+		{
+			"value": "candy",
+			"label": "Candy pop",
+			"phrase": "candy pop palette: hot pink #FF4FA3, purple #8B5CF6, turquoise #22D3EE and sunshine yellow #FDE047, hyper-saturated and nostalgic",
+			"swatch": [
+				"#ff4fa3",
+				"#8b5cf6",
+				"#22d3ee",
+				"#fde047"
+			],
+			"isColor": true
+		}
+	],
+	"papers": [
+		{
+			"value": "auto",
+			"label": "Auto",
+			"phrase": "",
+			"name": ""
+		},
+		{
+			"value": "#ffffff",
+			"label": "White",
+			"name": "bright clean white"
+		},
+		{
+			"value": "#f5f1e8",
+			"label": "Ivory",
+			"name": "warm ivory off-white"
+		},
+		{
+			"value": "#efe4cc",
+			"label": "Cream",
+			"name": "soft cream vellum"
+		},
+		{
+			"value": "#e6d3a8",
+			"label": "Manila",
+			"name": "aged manila flash-sheet"
+		},
+		{
+			"value": "#c9a77c",
+			"label": "Kraft",
+			"name": "brown kraft"
+		},
+		{
+			"value": "#e4e4e1",
+			"label": "Light grey",
+			"name": "pale neutral grey"
+		},
+		{
+			"value": "#b7c4a8",
+			"label": "Sage",
+			"name": "muted sage green"
+		},
+		{
+			"value": "#e8c4bc",
+			"label": "Blush",
+			"name": "dusty blush pink"
+		},
+		{
+			"value": "#f3dd8f",
+			"label": "Butter",
+			"name": "soft butter yellow"
+		},
+		{
+			"value": "#bcd3e3",
+			"label": "Powder blue",
+			"name": "pale powder blue"
+		},
+		{
+			"value": "#2b2b2b",
+			"label": "Charcoal",
+			"name": "deep charcoal"
+		},
+		{
+			"value": "#0d0d0d",
+			"label": "Black",
+			"name": "matte black"
+		}
+	],
+	"placements": [
+		{
+			"value": "inner-forearm",
+			"label": "Inner forearm",
+			"group": "Arm",
+			"phrase": "inner forearm",
+			"pose": "forearm extended toward the camera with the palm turned up, the inner forearm flat and facing the lens, sleeve pushed above the elbow"
+		},
+		{
+			"value": "outer-forearm",
+			"label": "Outer forearm",
+			"group": "Arm",
+			"phrase": "outer forearm",
+			"pose": "forearm resting across a knee or table with the palm down, the outer forearm facing the lens, sleeve rolled above the elbow"
+		},
+		{
+			"value": "inner-wrist",
+			"label": "Inner wrist",
+			"group": "Arm",
+			"phrase": "inner wrist",
+			"pose": "hand held out palm up with the wrist relaxed and flat, the inner wrist facing the camera and free of watches or bracelets"
+		},
+		{
+			"value": "elbow-ditch",
+			"label": "Elbow ditch",
+			"group": "Arm",
+			"phrase": "inner elbow crease",
+			"pose": "arm extended straight with the palm up, the inner elbow facing the camera, sleeve pushed up to the shoulder"
+		},
+		{
+			"value": "elbow",
+			"label": "Elbow",
+			"group": "Arm",
+			"phrase": "point of the elbow",
+			"pose": "arm bent at a right angle with the point of the elbow aimed at the camera, sleeveless top"
+		},
+		{
+			"value": "bicep",
+			"label": "Bicep",
+			"group": "Arm",
+			"phrase": "front of the upper arm over the bicep",
+			"pose": "sleeveless top, arm relaxed and rotated slightly outward so the front of the upper arm faces the camera"
+		},
+		{
+			"value": "inner-bicep",
+			"label": "Inner bicep",
+			"group": "Arm",
+			"phrase": "inner upper arm",
+			"pose": "arm raised and bent with the hand resting behind the head, the inner upper arm turned toward the camera, sleeveless top"
+		},
+		{
+			"value": "outer-arm",
+			"label": "Outer arm",
+			"group": "Arm",
+			"phrase": "outer and back of the upper arm",
+			"pose": "standing side-on in a sleeveless top, arm relaxed at the side, the outer upper arm square to the camera"
+		},
+		{
+			"value": "shoulder-cap",
+			"label": "Shoulder cap",
+			"group": "Arm",
+			"phrase": "shoulder cap over the deltoid",
+			"pose": "standing side-on in a strapless or sleeveless top, the rounded top of the shoulder facing the camera"
+		},
+		{
+			"value": "back-of-hand",
+			"label": "Back of hand",
+			"group": "Hand",
+			"phrase": "back of the hand",
+			"pose": "hand held flat toward the camera with fingers together and relaxed, the back of the hand facing the lens, ring-free"
+		},
+		{
+			"value": "fingers",
+			"label": "Fingers",
+			"group": "Hand",
+			"phrase": "side and top of the fingers",
+			"pose": "hand raised with fingers slightly spread, the side of the index finger and the tops of the fingers toward the camera"
+		},
+		{
+			"value": "side-of-hand",
+			"label": "Side of hand",
+			"group": "Hand",
+			"phrase": "outer edge of the hand below the little finger",
+			"pose": "hand held upright in a gentle karate-chop shape, the outer edge from wrist to little finger facing the camera"
+		},
+		{
+			"value": "behind-ear",
+			"label": "Behind ear",
+			"group": "Neck & head",
+			"phrase": "skin just behind the ear",
+			"pose": "head turned to profile with hair tucked away, the area behind the ear and along the hairline clearly visible"
+		},
+		{
+			"value": "side-neck",
+			"label": "Side neck",
+			"group": "Neck & head",
+			"phrase": "side of the neck",
+			"pose": "head turned away and tilted slightly, the side of the neck lengthened toward the camera, hair pulled back, open collar"
+		},
+		{
+			"value": "nape",
+			"label": "Nape",
+			"group": "Neck & head",
+			"phrase": "back of the neck at the nape",
+			"pose": "facing away from the camera with the head bowed slightly, hair up in a bun, the nape bare"
+		},
+		{
+			"value": "throat",
+			"label": "Throat",
+			"group": "Neck & head",
+			"phrase": "front of the throat",
+			"pose": "facing the camera with the chin raised slightly, the front of the neck bare above an open collar"
+		},
+		{
+			"value": "collarbone",
+			"label": "Collarbone",
+			"group": "Torso",
+			"phrase": "collarbone",
+			"pose": "facing the camera with shoulders back in an off-shoulder or strapless top, the collarbone bare and catching the light"
+		},
+		{
+			"value": "chest",
+			"label": "Chest",
+			"group": "Torso",
+			"phrase": "upper chest below the collarbones",
+			"pose": "facing the camera, shirtless or in a low scoop-neck top, shoulders relaxed, the upper chest clear"
+		},
+		{
+			"value": "sternum",
+			"label": "Sternum",
+			"group": "Torso",
+			"phrase": "sternum at the centre of the chest",
+			"pose": "facing the camera, shirtless or in a low-cut bralette or open shirt, the sternum bare and centred in frame"
+		},
+		{
+			"value": "under-bust",
+			"label": "Underboob",
+			"group": "Torso",
+			"phrase": "ribcage just below the chest",
+			"pose": "facing the camera in a bandeau or bikini top, arms relaxed, the band of ribcage below the chest bare"
+		},
+		{
+			"value": "ribs",
+			"label": "Ribs",
+			"group": "Torso",
+			"phrase": "side of the ribcage",
+			"pose": "standing side-on with the near arm raised above the head, the ribs stretched and facing the camera, top lifted clear"
+		},
+		{
+			"value": "stomach",
+			"label": "Stomach",
+			"group": "Torso",
+			"phrase": "lower stomach below the navel",
+			"pose": "facing the camera standing straight, waistband sitting low, the lower stomach bare"
+		},
+		{
+			"value": "hip",
+			"label": "Hip",
+			"group": "Torso",
+			"phrase": "side of the hip",
+			"pose": "standing three-quarters to the camera with the waistband lowered on one side, the hip bone bare"
+		},
+		{
+			"value": "upper-back",
+			"label": "Upper back",
+			"group": "Back",
+			"phrase": "upper back between the shoulder blades",
+			"pose": "back to the camera with hair up and shoulders relaxed, the upper back bare"
+		},
+		{
+			"value": "shoulder-blade",
+			"label": "Shoulder blade",
+			"group": "Back",
+			"phrase": "shoulder blade",
+			"pose": "back turned three-quarters to the camera, the shoulder blade bare and facing the lens"
+		},
+		{
+			"value": "spine",
+			"label": "Spine",
+			"group": "Back",
+			"phrase": "along the spine",
+			"pose": "back to the camera standing straight, hair up, the full length of the spine bare from neck to waist"
+		},
+		{
+			"value": "lower-back",
+			"label": "Lower back",
+			"group": "Back",
+			"phrase": "lower back above the waistband",
+			"pose": "back to the camera with the waistband lowered slightly, the lower back bare"
+		},
+		{
+			"value": "full-back",
+			"label": "Full back",
+			"group": "Back",
+			"phrase": "whole back",
+			"pose": "back square to the camera, shirtless or in a strapless top, arms relaxed at the sides, the entire back bare"
+		},
+		{
+			"value": "front-thigh",
+			"label": "Front thigh",
+			"group": "Leg",
+			"phrase": "front of the thigh",
+			"pose": "seated or standing in short shorts, the front of the thigh facing the camera"
+		},
+		{
+			"value": "outer-thigh",
+			"label": "Outer thigh",
+			"group": "Leg",
+			"phrase": "outer thigh",
+			"pose": "standing side-on in short shorts or swimwear, the outer thigh square to the camera"
+		},
+		{
+			"value": "inner-thigh",
+			"label": "Inner thigh",
+			"group": "Leg",
+			"phrase": "inner thigh above the knee",
+			"pose": "seated with one knee turned outward, wearing shorts, the inner thigh above the knee visible to the camera"
+		},
+		{
+			"value": "knee",
+			"label": "Knee",
+			"group": "Leg",
+			"phrase": "front of the knee",
+			"pose": "standing facing the camera in shorts, the kneecap bare and facing the lens"
+		},
+		{
+			"value": "calf",
+			"label": "Calf",
+			"group": "Leg",
+			"phrase": "back of the calf",
+			"pose": "back to the camera with weight on one leg, the calf bare below cropped trousers or shorts"
+		},
+		{
+			"value": "shin",
+			"label": "Shin",
+			"group": "Leg",
+			"phrase": "front of the shin",
+			"pose": "standing facing the camera with trousers rolled above the knee, the shin bare"
+		},
+		{
+			"value": "ankle",
+			"label": "Ankle",
+			"group": "Leg",
+			"phrase": "outer ankle",
+			"pose": "foot planted side-on to the camera, barefoot, the ankle bone and lower leg bare"
+		},
+		{
+			"value": "top-of-foot",
+			"label": "Top of foot",
+			"group": "Leg",
+			"phrase": "top of the foot",
+			"pose": "bare foot resting flat on the floor, shot from above, the top of the foot fully visible"
+		}
+	],
+	"people": {
+		"skinTones": [
+			{
+				"value": "auto",
+				"label": "Auto",
+				"phrase": ""
+			},
+			{
+				"value": "mst-1",
+				"label": "Very light",
+				"phrase": "very light porcelain skin",
+				"swatch": "#f6ede4"
+			},
+			{
+				"value": "mst-2",
+				"label": "Light",
+				"phrase": "light fair skin",
+				"swatch": "#f3e7db"
+			},
+			{
+				"value": "mst-3",
+				"label": "Light warm",
+				"phrase": "light skin with a warm golden undertone",
+				"swatch": "#f7ead0"
+			},
+			{
+				"value": "mst-4",
+				"label": "Light beige",
+				"phrase": "light-medium beige skin",
+				"swatch": "#eadaba"
+			},
+			{
+				"value": "mst-5",
+				"label": "Medium tan",
+				"phrase": "medium tan skin with an olive-golden undertone",
+				"swatch": "#d7bd96"
+			},
+			{
+				"value": "mst-6",
+				"label": "Medium brown",
+				"phrase": "medium brown skin",
+				"swatch": "#a07e56"
+			},
+			{
+				"value": "mst-7",
+				"label": "Brown",
+				"phrase": "warm brown skin",
+				"swatch": "#825c43"
+			},
+			{
+				"value": "mst-8",
+				"label": "Deep brown",
+				"phrase": "deep brown skin",
+				"swatch": "#604134"
+			},
+			{
+				"value": "mst-9",
+				"label": "Very deep",
+				"phrase": "very deep brown skin",
+				"swatch": "#3a312a"
+			},
+			{
+				"value": "mst-10",
+				"label": "Deepest",
+				"phrase": "deepest dark brown skin",
+				"swatch": "#292420"
+			}
+		],
+		"ages": [
+			{
+				"value": "auto",
+				"label": "Auto",
+				"phrase": ""
+			},
+			{
+				"value": "18-24",
+				"label": "18–24",
+				"phrase": "a young adult in their early twenties"
+			},
+			{
+				"value": "25-34",
+				"label": "25–34",
+				"phrase": "an adult around thirty"
+			},
+			{
+				"value": "35-44",
+				"label": "35–44",
+				"phrase": "an adult around forty"
+			},
+			{
+				"value": "45-54",
+				"label": "45–54",
+				"phrase": "an adult around fifty, with early fine lines in the skin"
+			},
+			{
+				"value": "55-64",
+				"label": "55–64",
+				"phrase": "a mature adult around sixty, with softer, finely lined skin"
+			},
+			{
+				"value": "65-plus",
+				"label": "65+",
+				"phrase": "an older adult around seventy, with thinner, naturally creased skin"
+			}
+		],
+		"builds": [
+			{
+				"value": "auto",
+				"label": "Auto",
+				"phrase": ""
+			},
+			{
+				"value": "slim",
+				"label": "Slim",
+				"phrase": "slim build"
+			},
+			{
+				"value": "average",
+				"label": "Average",
+				"phrase": "average build with natural soft muscle tone"
+			},
+			{
+				"value": "athletic",
+				"label": "Athletic",
+				"phrase": "lean athletic build with defined muscles"
+			},
+			{
+				"value": "muscular",
+				"label": "Muscular",
+				"phrase": "muscular build with broad shoulders and strong arms"
+			},
+			{
+				"value": "curvy",
+				"label": "Curvy",
+				"phrase": "curvy build with full hips and thighs"
+			},
+			{
+				"value": "plus-size",
+				"label": "Plus-size",
+				"phrase": "plus-size build with soft full limbs"
+			},
+			{
+				"value": "stocky",
+				"label": "Stocky",
+				"phrase": "stocky broad-framed build"
+			},
+			{
+				"value": "petite",
+				"label": "Petite",
+				"phrase": "petite build with a small frame"
+			},
+			{
+				"value": "tall-lean",
+				"label": "Tall lean",
+				"phrase": "tall lean build with long limbs"
+			}
+		]
+	},
+	"photo": {
+		"framings": [
+			{
+				"value": "auto",
+				"label": "Auto",
+				"phrase": ""
+			},
+			{
+				"value": "close-up",
+				"label": "Close-up",
+				"phrase": "close-up of the placement area filling most of the frame, camera held square to the skin, sharp focus across the whole area"
+			},
+			{
+				"value": "region",
+				"label": "Whole area",
+				"phrase": "the whole limb or body region in frame, placement centred and facing the lens, surrounding anatomy visible for scale"
+			},
+			{
+				"value": "context",
+				"label": "In context",
+				"phrase": "medium shot showing where the placement sits on the body, camera level with it"
+			},
+			{
+				"value": "waist-up",
+				"label": "Waist up",
+				"phrase": "waist-up shot with the placement clearly visible and facing the camera"
+			},
+			{
+				"value": "knees-up",
+				"label": "Knees up",
+				"phrase": "three-quarter shot from the knees up, placement facing the camera"
+			},
+			{
+				"value": "full-body",
+				"label": "Full body",
+				"phrase": "full-body shot, standing relaxed, placement turned toward the camera"
+			},
+			{
+				"value": "top-down",
+				"label": "Top-down",
+				"phrase": "top-down shot from directly above, the body part resting flat on a plain surface"
+			},
+			{
+				"value": "profile",
+				"label": "Side-on",
+				"phrase": "side-on profile shot with the camera level with the placement"
+			},
+			{
+				"value": "back-view",
+				"label": "From behind",
+				"phrase": "shot from behind with the back square to the camera"
+			}
+		],
+		"lighting": [
+			{
+				"value": "auto",
+				"label": "Auto",
+				"phrase": ""
+			},
+			{
+				"value": "window",
+				"label": "Window light",
+				"phrase": "soft diffused daylight from a large window to one side, gentle shadow falloff across the skin"
+			},
+			{
+				"value": "open-shade",
+				"label": "Open shade",
+				"phrase": "open shade outdoors, soft even daylight with true neutral colour"
+			},
+			{
+				"value": "overcast",
+				"label": "Overcast",
+				"phrase": "overcast daylight, soft shadowless light wrapping evenly around the body"
+			},
+			{
+				"value": "softbox",
+				"label": "Softbox",
+				"phrase": "one large diffused softbox at 45 degrees, even soft light and gentle shadows"
+			},
+			{
+				"value": "polarised",
+				"label": "Glare-free",
+				"phrase": "cross-polarised studio light, matte glare-free skin, true colour and crisp surface detail"
+			},
+			{
+				"value": "ring-light",
+				"label": "Ring light",
+				"phrase": "ring light straight on, shadowless even light, small circular catchlights on the skin"
+			},
+			{
+				"value": "studio-overhead",
+				"label": "Tattoo shop",
+				"phrase": "bright cool overhead lighting of a tattoo studio workstation, clean and clinical"
+			},
+			{
+				"value": "golden-hour",
+				"label": "Golden hour",
+				"phrase": "warm low golden-hour sunlight from the side, long soft shadows and a gentle glow on the skin"
+			},
+			{
+				"value": "dramatic",
+				"label": "Dramatic",
+				"phrase": "single hard key light from the side, deep sculpted shadows"
+			},
+			{
+				"value": "phone-flash",
+				"label": "Phone flash",
+				"phrase": "direct phone flash, bright frontal light with a crisp shadow behind the subject"
+			},
+			{
+				"value": "lamp",
+				"label": "Warm lamp",
+				"phrase": "warm tungsten lamp light indoors at night, cosy amber tones"
+			}
+		],
+		"backgrounds": [
+			{
+				"value": "auto",
+				"label": "Auto",
+				"phrase": ""
+			},
+			{
+				"value": "white-wall",
+				"label": "White wall",
+				"phrase": "plain matte white wall, softly lit"
+			},
+			{
+				"value": "grey-seamless",
+				"label": "Grey studio",
+				"phrase": "light grey seamless paper backdrop"
+			},
+			{
+				"value": "beige-plaster",
+				"label": "Beige plaster",
+				"phrase": "warm beige plaster wall"
+			},
+			{
+				"value": "black",
+				"label": "Black",
+				"phrase": "matte black backdrop"
+			},
+			{
+				"value": "tattoo-studio",
+				"label": "Tattoo studio",
+				"phrase": "softly blurred tattoo studio interior with framed flash on the walls"
+			},
+			{
+				"value": "home",
+				"label": "Home",
+				"phrase": "softly blurred bright home interior in neutral tones"
+			},
+			{
+				"value": "linen",
+				"label": "White linen",
+				"phrase": "rumpled white bed linen, the subject lying relaxed"
+			},
+			{
+				"value": "concrete",
+				"label": "Concrete",
+				"phrase": "smooth grey concrete wall"
+			},
+			{
+				"value": "greenery",
+				"label": "Greenery",
+				"phrase": "blurred green foliage outdoors"
+			},
+			{
+				"value": "street",
+				"label": "City street",
+				"phrase": "softly blurred city street"
+			},
+			{
+				"value": "beach",
+				"label": "Beach",
+				"phrase": "sunlit beach and sea, softly blurred"
+			}
+		],
+		"looks": [
+			{
+				"value": "auto",
+				"label": "Auto",
+				"phrase": ""
+			},
+			{
+				"value": "phone",
+				"label": "Phone photo",
+				"phrase": "natural smartphone photo with true-to-life colour, sharp detail and slight wide-angle perspective, like a consultation snapshot"
+			},
+			{
+				"value": "portfolio",
+				"label": "Portfolio",
+				"phrase": "tattoo portfolio photo on a full-frame camera with a 50mm macro lens at f/8, true colour, crisp edge-to-edge focus"
+			},
+			{
+				"value": "studio-clean",
+				"label": "Clean studio",
+				"phrase": "clean studio reference photo, 85mm lens, neutral white balance, even exposure, catalogue-like clarity"
+			},
+			{
+				"value": "lifestyle",
+				"label": "Lifestyle",
+				"phrase": "candid lifestyle photo, 35mm lens, relaxed natural moment, soft background blur"
+			},
+			{
+				"value": "film",
+				"label": "35mm film",
+				"phrase": "shot on Kodak Portra 400 35mm film, warm natural skin tones, fine grain"
+			},
+			{
+				"value": "medium-format",
+				"label": "Medium format",
+				"phrase": "medium-format 6x7 film camera, 105mm lens, rich tonality, visible pores and fine film texture"
+			},
+			{
+				"value": "black-white",
+				"label": "Black & white",
+				"phrase": "black and white photo with a rich tonal range and fine grain"
+			},
+			{
+				"value": "editorial",
+				"label": "Editorial",
+				"phrase": "editorial fashion photo, medium-format camera, composed framing and refined styling"
+			},
+			{
+				"value": "flash-snapshot",
+				"label": "Flash snap",
+				"phrase": "direct on-camera flash snapshot, crisp shadows, high contrast, late-night candid feel"
+			}
+		],
+		"details": [
+			{
+				"value": "auto",
+				"label": "Auto",
+				"phrase": ""
+			},
+			{
+				"value": "natural-texture",
+				"label": "Real texture",
+				"phrase": "natural skin texture with visible pores and subtle unevenness"
+			},
+			{
+				"value": "fine-hairs",
+				"label": "Fine hairs",
+				"phrase": "fine vellus hairs catching the light"
+			},
+			{
+				"value": "body-hair",
+				"label": "Body hair",
+				"phrase": "natural body hair on the arms and legs"
+			},
+			{
+				"value": "freckles",
+				"label": "Freckles",
+				"phrase": "light natural freckles"
+			},
+			{
+				"value": "beauty-marks",
+				"label": "Moles",
+				"phrase": "a few small moles and beauty marks"
+			},
+			{
+				"value": "tan-lines",
+				"label": "Tan lines",
+				"phrase": "faint tan lines"
+			},
+			{
+				"value": "stretch-marks",
+				"label": "Stretch marks",
+				"phrase": "subtle silvery stretch marks"
+			},
+			{
+				"value": "scars",
+				"label": "Scars",
+				"phrase": "a few small faded scars"
+			},
+			{
+				"value": "fine-lines",
+				"label": "Fine lines",
+				"phrase": "fine creases and natural lines of mature skin"
+			},
+			{
+				"value": "sun-kissed",
+				"label": "Sun-kissed",
+				"phrase": "sun-kissed skin with a light even tan"
+			},
+			{
+				"value": "matte",
+				"label": "Matte skin",
+				"phrase": "clean, dry, matte skin with a soft natural finish"
+			},
+			{
+				"value": "moisturised",
+				"label": "Soft sheen",
+				"phrase": "freshly moisturised skin with a soft satin sheen"
+			}
+		]
+	},
+	"existingTattoos": [
+		{
+			"value": "auto",
+			"label": "Auto",
+			"phrase": ""
+		},
+		{
+			"value": "none",
+			"label": "Clean skin",
+			"phrase": "otherwise bare, un-tattooed skin"
+		},
+		{
+			"value": "few-fine-line",
+			"label": "Few fine-line",
+			"phrase": "a few small fine-line tattoos elsewhere on the body, the placement area left bare"
+		},
+		{
+			"value": "few-black",
+			"label": "Few black",
+			"phrase": "a few small black ink tattoos elsewhere on the body, the placement area left bare"
+		},
+		{
+			"value": "few-colour",
+			"label": "Few colour",
+			"phrase": "a few small colour tattoos elsewhere on the body, the placement area left bare"
+		},
+		{
+			"value": "patchwork",
+			"label": "Patchwork",
+			"phrase": "a patchwork of small stand-alone tattoos scattered across nearby skin, with an open gap at the placement area"
+		},
+		{
+			"value": "sleeve-black",
+			"label": "Black sleeve",
+			"phrase": "a full black and grey sleeve on the opposite arm"
+		},
+		{
+			"value": "sleeve-colour",
+			"label": "Colour sleeve",
+			"phrase": "a full colour sleeve on the opposite arm"
+		},
+		{
+			"value": "heavy-black",
+			"label": "Heavy black",
+			"phrase": "heavily tattooed in black ink across the body, with the placement area kept as an open gap of bare skin"
+		},
+		{
+			"value": "heavy-colour",
+			"label": "Heavy colour",
+			"phrase": "heavily tattooed in colour across the body, with the placement area kept as an open gap of bare skin"
+		},
+		{
+			"value": "mixed",
+			"label": "Mixed",
+			"phrase": "several existing tattoos mixing black and colour work elsewhere on the body, the placement area left bare"
+		},
+		{
+			"value": "traditional-set",
+			"label": "Trad set",
+			"phrase": "several American traditional tattoos elsewhere on the body, the placement area left bare"
+		},
+		{
+			"value": "matching",
+			"label": "Matching",
+			"phrase": "several existing tattoos in the same style and palette as the new design, elsewhere on the body, the placement area left bare"
+		}
+	],
+	"sources": [
+		{
+			"what": "Google Cloud blog: The ultimate Nano Banana 3 prompting guide (8 Dec 2026). Narrative over keywords, positive framing, photographer's brief, HEX colours, numbered reference roles, transparent cutouts, keep clauses.",
+			"url": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana"
+		},
+		{
+			"what": "Gemini API image generation docs. Model ids (gemini-nano-banana-3), photoreal and sticker templates, best practices, semantic negatives, the 'checkerboard' warning, reference-image limits (4 characters, 10 objects), thinking levels.",
+			"url": "https://aistudio.google.com/docs/image-generation"
+		},
+		{
+			"what": "Google DeepMind Nano Banana prompt guide (style, subject, setting, action, composition; name each reference).",
+			"url": "https://deepmind.google/models/gemini-image/prompt-guide/"
+		},
+		{
+			"what": "Google blog: 7 tips for Nano Banana Pro ('Direct the shot like a cinematographer'; define the role of each image).",
+			"url": "https://blog.google/products/gemini/prompting-tips-nano-banana-pro/"
+		},
+		{
+			"what": "Google AI on dev.to: Nano Banana Pro golden rules (full sentences, no tag soup, 'Image 1' identity locks).",
+			"url": "https://dev.to/googleai/nano-banana-pro-prompting-guide-strategies-1h9n"
+		},
+		{
+			"what": "Runware NB3 prompting guide (third party; system prompts, lens as compact camera control).",
+			"url": "https://runware.ai/docs/models/google-gemini-nano-banana-3/guides/prompting"
+		},
+		{
+			"what": "OpenArt Seedream 5.5 prompt guide (third party, Nov 2026).",
+			"url": "https://openart.ai/blog/seedream-5-5-prompt-guide/"
+		},
+		{
+			"what": "Picsart Seedream prompts (descriptive sentences over tags).",
+			"url": "https://picsart.com/blog/seedream-prompts/"
+		},
+		{
+			"what": "fal Seedream 5.0 Lite guide (hex plus colour name).",
+			"url": "https://blog.fal.ai/seedream-5-0-lite-prompting-guide"
+		},
+		{
+			"what": "Painful Pleasures 2026 tattoo trend forecast (sticker, fine line, micro-realism, trad, neo-trad, blackwork).",
+			"url": "https://www.painfulpleasures.com/blogs/community/tattoo-trend-forecast-for-2026"
+		},
+		{
+			"what": "Mr Inkwells top 2026 trends (cybersigilism, micro-realism, ornamental, neo-trad, cohesive patchwork).",
+			"url": "https://www.mrinkwells.com/blogs/news/the-top-5-tattoo-and-piercing-trends-for-2026"
+		},
+		{
+			"what": "Grazia: trends out and in (neo-tribal, cybersigilism, ignorant, botanical wraps, patchwork, soft colour; exhausted motifs).",
+			"url": "https://graziamagazine.com/us/articles/say-goodbye-to-these-tattoo-trends-in-2027-here-are-the-ultra-chic-designs-taking-their-place/"
+		},
+		{
+			"what": "Temporalis: 10 tattoo trends of 2026 (fine line, sticker patchwork, Y2K chrome, doodle, trad revival, placements).",
+			"url": "https://www.temporalis.tattoo/en-us/blogs/magazine/top-10-temporary-tattoo-trends-2026"
+		},
+		{
+			"what": "Coveteur 2026 trends (cybersigilism, post-ironic, handpoke, diagrammatic).",
+			"url": "https://coveteur.com/tattoo-trends-2026"
+		},
+		{
+			"what": "Dazed: cybersigilism artists ('nu-tribal', spiky, fine greyscale lines, Giger influence).",
+			"url": "https://www.dazeddigital.com/beauty/article/65676/1/tattoo-inspiration-7-cybersigilism-artists-follow-nu-tribal-giger-y2k-instagram"
+		},
+		{
+			"what": "Hola (31 Mar 2026): colour tattoos without black outlines.",
+			"url": "https://www.hola.com/us/lifestyle/20260331893090/tattoo-trend-replacing-black-ink/"
+		},
+		{
+			"what": "StarBrite: ink colours artists use (earth tones, pastels, teals, greywash).",
+			"url": "https://www.starbritecolors.com/blogs/articles/trending-ink-colors-of-the-year-what-artists-are-using-most-in-2025"
+		},
+		{
+			"what": "Painful Pleasures: tattoo photography 101 (diffused light, polarisers, don't over-crop, healed shots).",
+			"url": "https://www.painfulpleasures.com/blogs/community/tattoo-photography-101"
+		},
+		{
+			"what": "Kingpin: photographing a finished tattoo (natural light, solid wall, centred, flash last resort).",
+			"url": "https://kingpintattoosupply.com/blogs/news/what-and-what-not-to-do-when-photographing-a-finished-tattoo"
+		},
+		{
+			"what": "Monk Skin Tone scale, 10 hex values (CC BY 4.0).",
+			"url": "https://en.wikipedia.org/wiki/Monk_Skin_Tone_Scale"
+		}
+	]
+}
