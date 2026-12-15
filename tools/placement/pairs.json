@@ -1,0 +1,146 @@
+[
+	{
+		"id": "wrist-hummingbird",
+		"photo": "ref/placement/avatars/wrist_1.png",
+		"design": "ref/placement/designs/neon-hummingbird_1.png",
+		"zone": {
+			"cx": 590,
+			"cy": 820,
+			"w": 360,
+			"h": 620,
+			"angle": -28
+		}
+	},
+	{
+		"id": "forearm-swallow",
+		"photo": "ref/placement/avatars/forearm_2.png",
+		"design": "ref/placement/designs/glow-swallow_2.png",
+		"zone": {
+			"cx": 929,
+			"cy": 1350,
+			"w": 230,
+			"h": 420,
+			"angle": -26
+		}
+	},
+	{
+		"id": "forearm-axolotl",
+		"photo": "ref/placement/avatars/forearm_2.png",
+		"design": "ref/placement/designs/sticker-axolotl_1.png",
+		"zone": {
+			"cx": 929,
+			"cy": 1350,
+			"w": 230,
+			"h": 420,
+			"angle": -26
+		}
+	},
+	{
+		"id": "upperarm-hummingbird",
+		"photo": "ref/placement/avatars/upperarm_2.png",
+		"design": "ref/placement/designs/neon-hummingbird_1.png",
+		"zone": {
+			"cx": 771,
+			"cy": 1000,
+			"w": 400,
+			"h": 640,
+			"angle": -9
+		}
+	},
+	{
+		"id": "upperarm-snake",
+		"photo": "ref/placement/avatars/upperarm_2.png",
+		"design": "ref/placement/designs/chrome-snake_1.png",
+		"zone": {
+			"cx": 771,
+			"cy": 1000,
+			"w": 400,
+			"h": 640,
+			"angle": -9
+		}
+	},
+	{
+		"id": "shoulder-snake",
+		"photo": "ref/placement/avatars/shoulder_1.png",
+		"design": "ref/placement/designs/chrome-snake_1.png",
+		"zone": {
+			"cx": 1260,
+			"cy": 1180,
+			"w": 460,
+			"h": 560,
+			"angle": -5
+		}
+	},
+	{
+		"id": "hand-swallow",
+		"photo": "ref/placement/avatars/hand_1.png",
+		"design": "ref/placement/designs/glow-swallow_2.png",
+		"zone": {
+			"cx": 760,
+			"cy": 1450,
+			"w": 420,
+			"h": 480,
+			"angle": 32
+		}
+	},
+	{
+		"id": "calf-axolotl",
+		"photo": "ref/placement/avatars/calf_2.png",
+		"design": "ref/placement/designs/sticker-axolotl_1.png",
+		"zone": {
+			"cx": 790,
+			"cy": 1450,
+			"w": 380,
+			"h": 640,
+			"angle": -3
+		}
+	},
+	{
+		"id": "calf-collage",
+		"photo": "ref/placement/avatars/calf_2.png",
+		"design": "ref/placement/designs/collage-jaguar_2.png",
+		"zone": {
+			"cx": 790,
+			"cy": 1500,
+			"w": 360,
+			"h": 760,
+			"angle": -3
+		}
+	},
+	{
+		"id": "upperback-collage",
+		"photo": "ref/placement/avatars/upperback_1.png",
+		"design": "ref/placement/designs/collage-jaguar_2.png",
+		"zone": {
+			"cx": 916,
+			"cy": 1650,
+			"w": 480,
+			"h": 900,
+			"angle": 0
+		}
+	},
+	{
+		"id": "upperback-swallow",
+		"photo": "ref/placement/avatars/upperback_1.png",
+		"design": "ref/placement/designs/glow-swallow_2.png",
+		"zone": {
+			"cx": 916,
+			"cy": 1300,
+			"w": 700,
+			"h": 460,
+			"angle": 0
+		}
+	},
+	{
+		"id": "ribs-collage",
+		"photo": "ref/placement/avatars/ribs_1.png",
+		"design": "ref/placement/designs/collage-jaguar_2.png",
+		"zone": {
+			"cx": 740,
+			"cy": 1350,
+			"w": 380,
+			"h": 880,
+			"angle": 0
+		}
+	}
+]
